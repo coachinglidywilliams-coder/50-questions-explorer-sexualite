@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>&#10067; 50 questions pour explorer la sexualit&eacute; | Lidy Williams Coaching</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Open+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        :root {
+            --gold: #D4AF37; --gold-light: rgba(212,175,55,0.15); --gold-dark: #B8962E;
+            --red: #E21D1B; --red-dark: #8B0000; --red-light: #C41E3A;
+            --bg: #f5f3ee; --surface: #ffffff; --surface-alt: #faf9f6;
+            --text: #1a1a1a; --text-secondary: #666; --text-muted: #999;
+            --border: #e8e4dc; --input-border: #ddd;
+            --hover-bg: rgba(212,175,55,0.1); --shadow: rgba(0,0,0,0.08);
+            --cat1: #EC407A; --cat1-dark: #AD1457;
+            --cat2: #7E57C2; --cat2-dark: #4527A0;
+            --cat3: #26A69A; --cat3-dark: #00695C;
+            --cat4: #FF7043; --cat4-dark: #D84315;
+            --cat5: #D4AF37; --cat5-dark: #B8962E;
+        }
+        body.dark-mode {
+            --bg: #0f0f0f; --surface: #1a1a1a; --surface-alt: #222;
+            --text: #e8e4dc; --text-secondary: #aaa; --text-muted: #777;
+            --border: #333; --input-border: #444;
+            --hover-bg: rgba(212,175,55,0.08); --shadow: rgba(0,0,0,0.4);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Open Sans', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; transition: background 0.4s, color 0.4s; }
+
+        /* === HEADER === */
+        .header {
+            background: #111; color: #fff; padding: 14px 30px;
+            display: flex; justify-content: space-between; align-items: center;
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.4);
+        }
+        .logo { font-family: 'Great Vibes', cursive; font-size: 1.8rem; color: var(--gold); }
+        .header-actions { display: flex; gap: 10px; align-items: center; }
+        .btn-header {
+            background: none; border: 1px solid rgba(255,255,255,0.2); color: #fff;
+            padding: 8px 16px; border-radius: 25px; cursor: pointer; font-size: 0.85rem;
+            font-family: inherit; transition: all 0.3s; display: flex; align-items: center; gap: 6px;
+        }
+        .btn-header:hover { border-color: var(--gold); color: var(--gold); }
+        .btn-header.gold { background: var(--gold); color: #111; border-color: var(--gold); font-weight: 600; }
+        .btn-header.gold:hover { background: #fff; color: #111; }
+
+        /* === HERO === */
+        .tool-hero {
+            background: linear-gradient(135deg, #8B0000 0%, var(--red) 40%, #C41E3A 100%);
+            color: #fff; padding: 65px 50px 55px; text-align: center; position: relative; overflow: hidden;
+            margin-top: 56px;
+        }
+        .tool-hero::before {
+            content: ""; position: absolute; top: -60%; right: -15%; width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(212,175,55,0.12) 0%, transparent 70%); border-radius: 50%;
+        }
+        .tool-hero::after {
+            content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 4px;
+            background: linear-gradient(90deg, var(--gold) 0%, transparent 50%, var(--gold) 100%);
+        }
+        .tool-hero h1 { font-family: 'Playfair Display', serif; font-size: 2.3rem; margin-bottom: 12px; position: relative; }
+        .tool-hero .subtitle { font-family: 'Great Vibes', cursive; font-size: 1.6rem; color: var(--gold); position: relative; }
+        .tool-hero .description { max-width: 650px; margin: 18px auto 0; opacity: 0.92; font-size: 1rem; position: relative; }
+
+        /* === MAIN CONTENT === */
+        main { min-height: calc(100vh - 56px); }
+        .section-inner { max-width: 900px; margin: 0 auto; padding: 35px 30px 50px; }
+
+        /* === STATS BAR === */
+        .stats-bar {
+            display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 15px; margin-bottom: 20px;
+            padding: 20px 25px; background: var(--surface); border-radius: 14px;
+            border: 1px solid var(--border); box-shadow: 0 2px 12px var(--shadow);
+        }
+        .streak-badge {
+            font-size: 0.95rem; font-weight: 600; color: var(--text);
+            display: flex; align-items: center; gap: 6px;
+        }
+        .streak-num { color: var(--red); font-size: 1.2rem; font-weight: 700; }
+        .progress-container { flex: 1; min-width: 200px; max-width: 400px; }
+        .progress-label { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 0.85rem; color: var(--text-secondary); font-weight: 600; }
+        .progress-bar-outer { height: 12px; background: var(--border); border-radius: 6px; overflow: hidden; position: relative; }
+        .progress-bar-fill {
+            height: 100%; border-radius: 6px; transition: width 0.6s ease;
+            background: linear-gradient(90deg, var(--gold-dark), var(--gold), #f0d060);
+            box-shadow: 0 0 8px rgba(212,175,55,0.4);
+        }
+
+        /* === CONTROLS BAR === */
+        .controls-bar {
+            display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 12px; margin-bottom: 20px;
+        }
+        .filter-group { display: flex; gap: 6px; flex-wrap: wrap; }
+        .filter-btn {
+            padding: 8px 18px; border: 1.5px solid var(--border); border-radius: 25px;
+            background: var(--surface); color: var(--text-secondary); cursor: pointer;
+            font-family: inherit; font-size: 0.85rem; font-weight: 500; transition: all 0.3s;
+        }
+        .filter-btn:hover { border-color: var(--gold); color: var(--gold); }
+        .filter-btn.active { background: var(--gold); color: #111; border-color: var(--gold); font-weight: 600; }
+        .btn-card-mode {
+            padding: 10px 24px; border: none; border-radius: 25px; cursor: pointer;
+            font-family: inherit; font-size: 0.9rem; font-weight: 600; transition: all 0.3s;
+            background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%);
+            color: #fff; box-shadow: 0 3px 12px rgba(226,29,27,0.25);
+        }
+        .btn-card-mode:hover { transform: translateY(-2px); box-shadow: 0 5px 18px rgba(226,29,27,0.35); }
+
+        /* === DEPTH LEGEND === */
+        .depth-legend {
+            display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+            margin-bottom: 22px; font-size: 0.82rem; color: var(--text-muted);
+        }
+        .depth-legend-item { display: flex; align-items: center; gap: 5px; }
+        .depth-dot {
+            width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex-shrink: 0;
+        }
+        .depth-1 { background: #4CAF50; }
+        .depth-2 { background: #FF9800; }
+        .depth-3 { background: #ef5350; }
+
+        /* === RANDOM SECTION === */
+        .random-section {
+            background: var(--surface); border-radius: 14px; padding: 25px;
+            margin-bottom: 25px; border: 1px solid var(--border);
+            box-shadow: 0 2px 12px var(--shadow); text-align: center;
+        }
+        .random-controls { display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; }
+        .random-select {
+            padding: 10px 16px; border: 1.5px solid var(--border); border-radius: 25px;
+            background: var(--surface-alt); color: var(--text); font-family: inherit;
+            font-size: 0.9rem; cursor: pointer; outline: none;
+        }
+        .random-select:focus { border-color: var(--gold); }
+        .random-check-label { font-size: 0.85rem; color: var(--text-secondary); cursor: pointer; display: flex; align-items: center; gap: 6px; }
+        .random-check-label input { accent-color: var(--gold); }
+        .btn-random {
+            background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%);
+            color: white; border: none; padding: 12px 32px; border-radius: 28px;
+            font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.3s;
+            font-family: inherit; box-shadow: 0 4px 15px rgba(226,29,27,0.3);
+        }
+        .btn-random:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(226,29,27,0.4); }
+        .random-display {
+            margin-top: 20px; padding: 25px 30px; background: var(--surface-alt); border-radius: 12px;
+            font-size: 1.15rem; display: none; border: 2px solid var(--gold);
+            font-family: 'Playfair Display', serif; line-height: 1.6; color: var(--text);
+            position: relative;
+        }
+        .random-display .random-actions { margin-top: 15px; display: flex; justify-content: center; gap: 10px; }
+        .random-display .btn-mini-action {
+            padding: 6px 16px; border: 1px solid var(--border); border-radius: 20px;
+            background: var(--surface); color: var(--text-secondary); cursor: pointer;
+            font-size: 0.82rem; font-family: inherit; transition: all 0.3s;
+        }
+        .random-display .btn-mini-action:hover { border-color: var(--gold); color: var(--gold); }
+
+        /* === CATEGORY BOX === */
+        .category-box {
+            background: var(--surface); border-radius: 14px; margin-bottom: 18px;
+            overflow: hidden; box-shadow: 0 2px 12px var(--shadow); border: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+        .category-header {
+            padding: 18px 22px; display: flex; align-items: center; gap: 14px;
+            cursor: pointer; user-select: none; transition: all 0.3s; flex-wrap: wrap;
+        }
+        .category-header:hover { opacity: 0.9; }
+        .category-icon { font-size: 1.6rem; }
+        .category-title { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: #fff; flex: 1; min-width: 150px; }
+        .mini-progress-wrap { display: flex; align-items: center; gap: 8px; }
+        .mini-progress-bar { width: 80px; height: 6px; background: rgba(255,255,255,0.25); border-radius: 3px; overflow: hidden; }
+        .mini-progress-fill { height: 100%; border-radius: 3px; background: #fff; transition: width 0.5s; }
+        .mini-progress-text { font-size: 0.8rem; color: rgba(255,255,255,0.85); font-weight: 600; }
+        .chevron {
+            color: rgba(255,255,255,0.7); font-size: 0.9rem; transition: transform 0.3s;
+            margin-left: auto;
+        }
+        .chevron.collapsed { transform: rotate(-90deg); }
+        .category-body {
+            max-height: 5000px; overflow: hidden; transition: max-height 0.5s ease, padding 0.3s;
+            padding: 10px 22px 18px;
+        }
+        .category-body.collapsed { max-height: 0; padding-top: 0; padding-bottom: 0; }
+
+        /* === QUESTION ITEM === */
+        .question-item {
+            padding: 10px 12px; margin-bottom: 6px; border-radius: 10px;
+            background: var(--surface-alt); transition: all 0.3s; border: 1px solid transparent;
+        }
+        .question-item:hover { border-color: var(--gold-light); background: var(--hover-bg); }
+        .question-item.is-done { opacity: 0.55; }
+        .question-item.is-done:hover { opacity: 0.8; }
+        .question-main { display: flex; align-items: flex-start; gap: 10px; }
+        .question-check { display: flex; align-items: flex-start; cursor: pointer; flex-shrink: 0; margin-top: 2px; }
+        .question-check input { display: none; }
+        .checkmark {
+            width: 22px; height: 22px; border: 2px solid #ccc; border-radius: 5px;
+            display: flex; align-items: center; justify-content: center; transition: all 0.3s; flex-shrink: 0;
+        }
+        .question-check input:checked + .checkmark { background: var(--gold); border-color: var(--gold); }
+        .question-check input:checked + .checkmark::after { content: "\2713"; color: #fff; font-weight: bold; font-size: 0.85rem; }
+        .question-depth { margin-top: 3px; flex-shrink: 0; }
+        .question-text { flex: 1; font-size: 0.95rem; line-height: 1.5; }
+        .question-text strong { color: var(--gold-dark); }
+        body.dark-mode .question-text strong { color: var(--gold); }
+        .question-actions { display: flex; gap: 4px; margin-left: auto; flex-shrink: 0; margin-top: 2px; }
+        .btn-mini {
+            width: 30px; height: 30px; border: none; border-radius: 50%; cursor: pointer;
+            background: transparent; font-size: 0.9rem; transition: all 0.2s;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .btn-mini:hover { background: var(--hover-bg); transform: scale(1.15); }
+        .btn-mini.is-fav { color: var(--gold); }
+        .question-note {
+            margin-top: 10px; margin-left: 32px;
+        }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+        .question-note textarea {
+            width: 100%; padding: 12px 14px; border: 1.5px solid var(--input-border);
+            border-radius: 8px; font-family: inherit; font-size: 0.9rem; resize: vertical;
+            min-height: 70px; background: var(--surface); color: var(--text);
+            transition: border-color 0.3s;
+        }
+        .question-note textarea:focus { border-color: var(--gold); outline: none; box-shadow: 0 0 0 3px var(--gold-light); }
+
+        /* === GLOBAL NOTES === */
+        .global-notes { margin-top: 25px; }
+        .global-notes label { display: block; font-weight: 600; margin-bottom: 10px; font-size: 1rem; }
+        .global-notes textarea {
+            width: 100%; padding: 16px; border: 1.5px solid var(--input-border);
+            border-radius: 10px; font-family: inherit; font-size: 0.95rem; resize: vertical;
+            min-height: 130px; background: var(--surface); color: var(--text);
+            transition: border-color 0.3s;
+        }
+        .global-notes textarea:focus { border-color: var(--gold); outline: none; box-shadow: 0 0 0 3px var(--gold-light); }
+
+        /* === ACTION BUTTONS === */
+        .action-buttons { display: flex; gap: 12px; margin-top: 30px; flex-wrap: wrap; justify-content: center; }
+        .btn-action {
+            padding: 12px 28px; border: 1.5px solid var(--border); border-radius: 28px;
+            background: var(--surface); color: var(--text); cursor: pointer;
+            font-family: inherit; font-size: 0.9rem; font-weight: 600; transition: all 0.3s;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .btn-action:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-1px); }
+        .btn-action.danger:hover { border-color: var(--red); color: var(--red); }
+
+        /* === FOOTER === */
+        .footer {
+            background: linear-gradient(135deg, #8B0000 0%, var(--red) 50%, #C41E3A 100%);
+            color: white; text-align: center; padding: 30px; margin-top: 50px;
+        }
+        .footer a { color: var(--gold); text-decoration: none; }
+        .footer-logo { font-family: 'Great Vibes', cursive; font-size: 1.8rem; color: var(--gold); margin-bottom: 8px; }
+
+        /* === SAVE STATUS === */
+        .save-status {
+            position: fixed; bottom: 30px; right: 30px; background: var(--gold); color: #111;
+            padding: 12px 22px; border-radius: 28px; font-weight: 600; font-size: 0.9rem;
+            opacity: 0; transform: translateY(15px); transition: all 0.35s; z-index: 1001;
+            box-shadow: 0 4px 18px rgba(212,175,55,0.4); pointer-events: none;
+        }
+        .save-status.show { opacity: 1; transform: translateY(0); }
+
+        /* === CARD MODE OVERLAY === */
+        .card-overlay {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 2000;
+            background: rgba(0,0,0,0.92); display: none; flex-direction: column;
+            align-items: center; justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .card-overlay.active { display: flex; }
+        .card-overlay-header {
+            position: absolute; top: 0; left: 0; right: 0; padding: 18px 25px;
+            display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+        }
+        .card-overlay-header select {
+            padding: 8px 14px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.08); color: #fff; font-family: inherit; font-size: 0.85rem;
+        }
+        .card-overlay-header select option { background: #222; color: #fff; }
+        .btn-close-card {
+            width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.05); color: #fff; font-size: 1.3rem; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; transition: all 0.3s;
+        }
+        .btn-close-card:hover { background: rgba(255,255,255,0.15); }
+        .card-wrapper { display: flex; align-items: center; gap: 20px; max-width: 700px; width: 90%; }
+        .card-nav-btn {
+            width: 50px; height: 50px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.15);
+            background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.7); font-size: 1.3rem;
+            cursor: pointer; flex-shrink: 0; transition: all 0.3s;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .card-nav-btn:hover { background: rgba(255,255,255,0.12); color: #fff; }
+        .the-card {
+            flex: 1; background: #fff; border-radius: 20px; overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5); min-height: 350px;
+            display: flex; flex-direction: column; transition: transform 0.35s ease;
+        }
+        body.dark-mode .the-card { background: #1e1e1e; }
+        .card-cat-bar { padding: 14px 25px; color: #fff; font-weight: 600; font-size: 0.85rem; display: flex; align-items: center; gap: 10px; }
+        .card-body {
+            flex: 1; padding: 35px 30px; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; text-align: center;
+        }
+        .card-depth-label { font-size: 0.78rem; margin-bottom: 12px; display: flex; align-items: center; gap: 6px; color: var(--text-muted); }
+        .card-question {
+            font-family: 'Playfair Display', serif; font-size: 1.5rem; line-height: 1.5;
+            color: var(--text); margin-bottom: 25px; max-width: 500px;
+        }
+        .card-num { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px; }
+        .card-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+        .card-actions button {
+            padding: 10px 22px; border-radius: 25px; border: 1.5px solid var(--border);
+            background: var(--surface-alt); color: var(--text); cursor: pointer;
+            font-family: inherit; font-size: 0.9rem; transition: all 0.3s;
+        }
+        .card-actions button:hover { border-color: var(--gold); }
+        .card-actions button.active-action { background: var(--gold); color: #111; border-color: var(--gold); }
+        .card-overlay-footer {
+            position: absolute; bottom: 20px; display: flex; align-items: center; gap: 20px;
+        }
+        .btn-random-card {
+            padding: 10px 24px; border-radius: 25px; border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.08); color: #fff; cursor: pointer;
+            font-family: inherit; font-size: 0.9rem; transition: all 0.3s;
+        }
+        .btn-random-card:hover { background: rgba(255,255,255,0.15); }
+        .card-counter { color: rgba(255,255,255,0.5); font-size: 0.85rem; }
+
+        /* === CELEBRATION OVERLAY === */
+        .celebration-overlay {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 3000;
+            display: none; align-items: center; justify-content: center;
+            background: rgba(0,0,0,0.7); animation: fadeIn 0.3s;
+        }
+        .celebration-overlay.active { display: flex; }
+        .celebration-content {
+            text-align: center; padding: 50px; animation: celebPop 0.5s ease;
+        }
+        @keyframes celebPop { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .celebration-emoji { font-size: 4rem; margin-bottom: 20px; }
+        .celebration-message {
+            font-family: 'Playfair Display', serif; font-size: 1.5rem; color: #fff;
+            max-width: 400px; line-height: 1.5;
+        }
+        .celebration-sub { font-size: 0.95rem; color: var(--gold); margin-top: 12px; font-family: 'Open Sans', sans-serif; }
+
+        /* === CONFETTI === */
+        .confetti-piece {
+            position: fixed; top: -15px; z-index: 3001; pointer-events: none;
+            animation: confettiFall 3.5s ease-out forwards;
+        }
+        @keyframes confettiFall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            80% { opacity: 1; }
+            100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* === RESET MODAL === */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 2500;
+            background: rgba(0,0,0,0.6); display: none; align-items: center; justify-content: center;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal-content {
+            background: var(--surface); border-radius: 16px; padding: 35px; max-width: 400px; width: 90%;
+            text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+        .modal-content h3 { font-family: 'Playfair Display', serif; margin-bottom: 12px; color: var(--text); }
+        .modal-content p { color: var(--text-secondary); margin-bottom: 25px; font-size: 0.95rem; }
+        .modal-buttons { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+        .modal-buttons button {
+            padding: 10px 24px; border-radius: 25px; border: 1.5px solid var(--border);
+            background: var(--surface-alt); color: var(--text); cursor: pointer;
+            font-family: inherit; font-size: 0.9rem; font-weight: 600; transition: all 0.3s;
+        }
+        .modal-buttons button:hover { border-color: var(--gold); }
+        .modal-buttons button.danger-btn { background: var(--red); color: #fff; border-color: var(--red); }
+        .modal-buttons button.danger-btn:hover { background: var(--red-dark); }
+
+        /* === COPY TOAST === */
+        .copy-toast {
+            position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%) translateY(15px);
+            background: #333; color: #fff; padding: 10px 22px; border-radius: 25px;
+            font-size: 0.85rem; opacity: 0; transition: all 0.3s; z-index: 1002; pointer-events: none;
+        }
+        .copy-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 768px) {
+            .header { padding: 12px 15px; }
+            .logo { font-size: 1.5rem; }
+            .btn-header { padding: 6px 12px; font-size: 0.8rem; }
+            .tool-hero { padding: 45px 20px 40px; }
+            .tool-hero h1 { font-size: 1.6rem; }
+            .tool-hero .subtitle { font-size: 1.3rem; }
+            .section-inner { padding: 25px 15px 40px; }
+            .stats-bar { padding: 15px 18px; }
+            .category-header { padding: 14px 16px; }
+            .category-body { padding: 8px 12px 14px; }
+            .category-body.collapsed { padding-top: 0; padding-bottom: 0; }
+            .question-item { padding: 8px 10px; }
+            .card-question { font-size: 1.25rem; }
+            .card-nav-btn { width: 40px; height: 40px; font-size: 1.1rem; }
+            textarea { font-size: 16px !important; }
+        }
+        @media (max-width: 480px) {
+            .header { padding: 10px 12px; }
+            .logo { font-size: 1.3rem; }
+            .tool-hero h1 { font-size: 1.35rem; }
+            .btn-random { padding: 10px 24px; font-size: 0.9rem; }
+            .card-wrapper { gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="logo"><img src="data:image/png;base64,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" alt="Lidy Williams Coaching" style="height:40px;display:block;"></div>
+    <div class="header-actions">
+        <button class="btn-header" id="btnDarkMode" onclick="toggleDarkMode()">&#127769; Ambiance</button>
+        <button class="btn-header gold" onclick="saveAllData()">&#128190; Sauvegarder</button>
+    </div>
+</header>
+
+<div id="saveStatus" class="save-status">&#10003; Sauvegard&eacute; !</div>
+<div id="copyToast" class="copy-toast">&#128203; Question copi&eacute;e !</div>
+
+<main>
+<div class="tool-hero">
+    <h1>&#10067; 50 questions pour explorer la sexualit&eacute;</h1>
+    <div class="subtitle">Oser se d&eacute;couvrir, ensemble</div>
+    <p class="description">Tirez une question au hasard ou parcourez-les ensemble. Cochez celles que vous avez explor&eacute;es, notez vos d&eacute;couvertes, et c&eacute;l&eacute;brez votre progression !</p>
+</div>
+
+<div class="section-inner">
+
+    <!-- STATS BAR -->
+    <div class="stats-bar">
+        <div class="streak-badge">&#128293; <span class="streak-num" id="streakNum">1</span> <span id="streakLabel">jour</span></div>
+        <div class="progress-container">
+            <div class="progress-label"><span>Progression</span><span id="progressText">0/50</span></div>
+            <div class="progress-bar-outer"><div class="progress-bar-fill" id="mainProgressFill" style="width:0%"></div></div>
+        </div>
+    </div>
+
+    <!-- CONTROLS -->
+    <div class="controls-bar">
+        <div class="filter-group">
+            <button class="filter-btn active" id="filterAll" onclick="setFilter('all')">Toutes</button>
+            <button class="filter-btn" id="filterRemaining" onclick="setFilter('remaining')">&#9744; Restantes</button>
+            <button class="filter-btn" id="filterFav" onclick="setFilter('favorites')">&#9733; Favoris</button>
+        </div>
+        <button class="btn-card-mode" onclick="openCardMode()">&#127183; Mode Soir&eacute;e</button>
+    </div>
+
+    <!-- DEPTH LEGEND -->
+    <div class="depth-legend">
+        <span style="font-weight:600;">Profondeur :</span>
+        <span class="depth-legend-item"><span class="depth-dot depth-1"></span> L&eacute;ger</span>
+        <span class="depth-legend-item"><span class="depth-dot depth-2"></span> Intime</span>
+        <span class="depth-legend-item"><span class="depth-dot depth-3"></span> Profond</span>
+    </div>
+
+    <!-- RANDOM SECTION -->
+    <div class="random-section">
+        <div class="random-controls">
+            <select class="random-select" id="randomCatFilter">
+                <option value="0">Toutes les cat&eacute;gories</option>
+                <option value="1">&#128149; Connexion &amp; &Eacute;motions</option>
+                <option value="2">&#128293; D&eacute;sirs &amp; Plaisirs</option>
+                <option value="3">&#128172; Communication &amp; Honn&ecirc;tet&eacute;</option>
+                <option value="4">&#128275; Freins &amp; Vuln&eacute;rabilit&eacute;s</option>
+                <option value="5">&#10024; Exploration &amp; Avenir</option>
+            </select>
+            <label class="random-check-label"><input type="checkbox" id="randomOnlyRemaining" checked> Restantes uniquement</label>
+            <button class="btn-random" onclick="randomQuestion()">&#127922; Question au hasard</button>
+        </div>
+        <div id="randomDisplay" class="random-display"></div>
+    </div>
+
+    <!-- CATEGORIES (filled by JS) -->
+    <div id="categoriesContainer"></div>
+
+    <!-- GLOBAL NOTES -->
+    <div class="global-notes">
+        <label>&#128221; Notes sur nos &eacute;changes et d&eacute;couvertes...</label>
+        <textarea id="globalNotes" data-save="questions_notes" placeholder="Ce que vous avez appris l&rsquo;un sur l&rsquo;autre, les surprises, les prises de conscience..."></textarea>
+    </div>
+
+    <!-- ACTION BUTTONS -->
+    <div class="action-buttons">
+        <button class="btn-action" onclick="exportPDF()">&#128196; Exporter en PDF</button>
+        <button class="btn-action danger" onclick="showResetModal()">&#128260; R&eacute;initialiser</button>
+    </div>
+
+</div>
+</main>
+
+<div class="footer">
+    <div class="footer-logo">Lidy Williams Coaching</div>
+    <p>&copy; 2025 Lidy Williams Coaching &mdash; Tous droits r&eacute;serv&eacute;s</p>
+    <p style="margin-top: 8px;"><a href="https://www.lidywilliams-coaching.com" target="_blank">www.lidywilliams-coaching.com</a></p>
+</div>
+
+<!-- CARD MODE OVERLAY -->
+<div class="card-overlay" id="cardOverlay">
+    <div class="card-overlay-header">
+        <select id="cardCatFilter" onchange="updateCardList()">
+            <option value="0">Toutes les cat&eacute;gories</option>
+            <option value="1">&#128149; Connexion</option>
+            <option value="2">&#128293; D&eacute;sirs</option>
+            <option value="3">&#128172; Communication</option>
+            <option value="4">&#128275; Freins</option>
+            <option value="5">&#10024; Avenir</option>
+        </select>
+        <span class="card-counter" id="cardCounter">1 / 50</span>
+        <button class="btn-close-card" onclick="closeCardMode()">&times;</button>
+    </div>
+    <div class="card-wrapper">
+        <button class="card-nav-btn" onclick="prevCard()">&#9664;</button>
+        <div class="the-card" id="theCard">
+            <div class="card-cat-bar" id="cardCatBar"></div>
+            <div class="card-body">
+                <div class="card-depth-label" id="cardDepthLabel"></div>
+                <div class="card-question" id="cardQuestion"></div>
+                <div class="card-num" id="cardNum"></div>
+                <div class="card-actions" id="cardActions"></div>
+            </div>
+        </div>
+        <button class="card-nav-btn" onclick="nextCard()">&#9654;</button>
+    </div>
+    <div class="card-overlay-footer">
+        <button class="btn-random-card" onclick="randomCard()">&#127922; Au hasard</button>
+    </div>
+</div>
+
+<!-- CELEBRATION OVERLAY -->
+<div class="celebration-overlay" id="celebOverlay">
+    <div class="celebration-content">
+        <div class="celebration-emoji" id="celebEmoji"></div>
+        <div class="celebration-message" id="celebMessage"></div>
+        <div class="celebration-sub" id="celebSub"></div>
+    </div>
+</div>
+
+<!-- RESET MODAL -->
+<div class="modal-overlay" id="resetModal">
+    <div class="modal-content">
+        <h3>&#128260; R&eacute;initialiser</h3>
+        <p>Toutes vos coches, notes et favoris seront effac&eacute;s. Cette action est irr&eacute;versible.</p>
+        <div class="modal-buttons">
+            <button onclick="closeResetModal()">Annuler</button>
+            <button class="danger-btn" onclick="confirmReset()">Tout effacer</button>
+        </div>
+    </div>
+</div>
+
+<script>
+/* ================================================================
+   DATA
+   ================================================================ */
+var STORAGE_KEY = "lidy_50questions_v2";
+
+var QT = [
+    "Quel a \u00e9t\u00e9 notre moment le plus sensuel \u00e0 ton go\u00fbt ?",
+    "Quelle ambiance te donne envie de te rapprocher de moi ?",
+    "Qu\u2019est-ce qui te fait te sentir d\u00e9sir\u00e9(e) ?",
+    "Qu\u2019est-ce qui te met en confiance dans l\u2019intimit\u00e9 ?",
+    "Qu\u2019est-ce que tu aimes le plus dans notre intimit\u00e9 actuelle ?",
+    "Qu\u2019est-ce qui te connecte \u00e9motionnellement \u00e0 moi ?",
+    "Comment te sens-tu apr\u00e8s l\u2019amour ?",
+    "Que ressens-tu quand je te regarde avec d\u00e9sir ?",
+    "Quel compliment sur toi te touche le plus ?",
+    "Comment te sens-tu dans ton corps en ce moment ?",
+    "Qu\u2019est-ce qui t\u2019excite le plus chez moi ?",
+    "Comment aimes-tu \u00eatre touch\u00e9(e) ?",
+    "Quel est ton fantasme le plus doux ?",
+    "Pr\u00e9f\u00e8res-tu le matin ou le soir pour l\u2019intimit\u00e9 ?",
+    "Quel est ton endroit pr\u00e9f\u00e9r\u00e9 pour faire l\u2019amour ?",
+    "Qu\u2019est-ce qui t\u2019aide \u00e0 te reconnecter \u00e0 ton d\u00e9sir ?",
+    "Quel geste non-sexuel t\u2019excite ?",
+    "Pr\u00e9f\u00e8res-tu donner ou recevoir du plaisir ?",
+    "Comment sais-tu que tu as envie de moi ?",
+    "Quelle musique te met dans l\u2019ambiance ?",
+    "Y a-t-il quelque chose que tu n\u2019as jamais os\u00e9 me proposer ?",
+    "Y a-t-il quelque chose que tu aimerais que j\u2019arr\u00eate de faire ?",
+    "As-tu d\u00e9j\u00e0 simul\u00e9 ? Pourquoi ?",
+    "Comment te sens-tu quand je refuse une avance ?",
+    "Aimerais-tu qu\u2019on se parle pendant l\u2019amour ? Comment ?",
+    "Qu\u2019est-ce qui te manque dans notre intimit\u00e9 ?",
+    "Comment puis-je mieux te s\u00e9duire ?",
+    "Comment puis-je mieux te montrer mon d\u00e9sir ?",
+    "Y a-t-il un tabou dont tu aimerais qu\u2019on parle ?",
+    "Qu\u2019est-ce que tu aimerais me voir faire plus souvent ?",
+    "Qu\u2019est-ce qui t\u2019emp\u00eache parfois de te laisser aller ?",
+    "Qu\u2019est-ce qui tue ton d\u00e9sir ?",
+    "Y a-t-il une partie de ton corps que tu n\u2019aimes pas ?",
+    "Qu\u2019est-ce qui t\u2019a le plus surpris(e) sexuellement ?",
+    "Y a-t-il une exp\u00e9rience pass\u00e9e qui influence encore ta sexualit\u00e9 ?",
+    "Comment puis-je t\u2019aider \u00e0 te d\u00e9tendre avant l\u2019intimit\u00e9 ?",
+    "As-tu besoin de plus de tendresse ou de plus de passion ?",
+    "Qu\u2019est-ce qui te fait te sentir sexy/d\u00e9sirable ?",
+    "As-tu des zones \u00e9rog\u00e8nes que je ne connais pas encore ?",
+    "Aimerais-tu plus de spontan\u00e9it\u00e9 ou plus de rituels ?",
+    "Qu\u2019est-ce que tu voudrais essayer ensemble un jour ?",
+    "Y a-t-il un lieu o\u00f9 tu r\u00eaverais de faire l\u2019amour ?",
+    "Quel souvenir intime t\u2019a le plus marqu\u00e9(e) avec moi ?",
+    "Pr\u00e9f\u00e8res-tu prendre le temps ou l\u2019urgence du d\u00e9sir ?",
+    "Comment aimerais-tu qu\u2019on finisse notre journ\u00e9e id\u00e9ale ?",
+    "Qu\u2019est-ce que le sexe repr\u00e9sente pour toi dans notre couple ?",
+    "Qu\u2019est-ce qui rend notre sexualit\u00e9 unique selon toi ?",
+    "Comment aimerais-tu qu\u2019on vieillisse ensemble sexuellement ?",
+    "Comment te sentirais-tu si on faisait l\u2019amour maintenant ?",
+    "Quelle est ta d\u00e9finition d\u2019une sexualit\u00e9 \u00e9panouie ?"
+];
+
+var QD = [1,1,2,2,1,2,2,2,1,3, 2,2,2,1,1,2,1,2,2,1, 3,3,3,3,2,3,2,2,3,2, 3,3,3,2,3,2,2,2,2,1, 2,1,2,1,1,3,2,3,2,2];
+
+var CATS = [
+    { id:1, name:"Connexion & \u00c9motions", icon:"\uD83D\uDC95", range:[1,10], c1:"#EC407A", c2:"#AD1457" },
+    { id:2, name:"D\u00e9sirs & Plaisirs", icon:"\uD83D\uDD25", range:[11,20], c1:"#7E57C2", c2:"#4527A0" },
+    { id:3, name:"Communication & Honn\u00eatet\u00e9", icon:"\uD83D\uDCAC", range:[21,30], c1:"#26A69A", c2:"#00695C" },
+    { id:4, name:"Freins & Vuln\u00e9rabilit\u00e9s", icon:"\uD83D\uDD13", range:[31,40], c1:"#FF7043", c2:"#D84315" },
+    { id:5, name:"Exploration & Avenir", icon:"\u2728", range:[41,50], c1:"#D4AF37", c2:"#B8962E" }
+];
+
+var DEPTH_LABELS = ["", "L\u00e9ger", "Intime", "Profond"];
+var DEPTH_COLORS = ["", "#4CAF50", "#FF9800", "#ef5350"];
+
+var MILESTONES = {
+    10: { emoji: "\uD83C\uDF1F", msg: "Beau d\u00e9but !", sub: "10 questions explor\u00e9es ensemble. Continuez sur cette lanc\u00e9e !" },
+    25: { emoji: "\uD83C\uDF89", msg: "La moiti\u00e9 !", sub: "Vous \u00eates sur un magnifique chemin de d\u00e9couverte." },
+    50: { emoji: "\uD83D\uDC96", msg: "Incroyable !", sub: "50 questions explor\u00e9es. Bravo pour votre courage et votre ouverture !" }
+};
+
+var data = {};
+var currentFilter = "all";
+var cardModeActive = false;
+var cardList = [];
+var cardIndex = 0;
+var currentRandomIdx = -1;
+var celebratedMilestones = {};
+
+/* ================================================================
+   DATA PERSISTENCE
+   ================================================================ */
+function loadData() {
+    try {
+        var raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) { data = JSON.parse(raw); }
+        else {
+            var oldRaw = localStorage.getItem("lidy_50questions_v1");
+            if (oldRaw) { data = JSON.parse(oldRaw); }
+        }
+    } catch(e) { data = {}; }
+    if (data.celebrated) { celebratedMilestones = data.celebrated; }
+}
+
+function saveData() {
+    data.celebrated = celebratedMilestones;
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch(e) {}
+    var s = document.getElementById("saveStatus");
+    s.classList.add("show");
+    setTimeout(function() { s.classList.remove("show"); }, 1800);
+}
+
+function getD(key) { return data[key]; }
+function setD(key, val) { data[key] = val; }
+
+/* ================================================================
+   RENDER CATEGORIES & QUESTIONS
+   ================================================================ */
+function renderAll() {
+    var container = document.getElementById("categoriesContainer");
+    var html = "";
+    CATS.forEach(function(cat) {
+        html += "<div class=\"category-box\" id=\"cat" + cat.id + "\">";
+        html += "<div class=\"category-header\" style=\"background:linear-gradient(135deg," + cat.c1 + " 0%," + cat.c2 + " 100%)\" onclick=\"toggleCategory(" + cat.id + ")\">";
+        html += "<div class=\"category-icon\">" + cat.icon + "</div>";
+        html += "<div class=\"category-title\">" + cat.name + " (" + cat.range[0] + "-" + cat.range[1] + ")</div>";
+        html += "<div class=\"mini-progress-wrap\"><div class=\"mini-progress-bar\"><div class=\"mini-progress-fill\" id=\"catFill" + cat.id + "\" style=\"width:0%\"></div></div>";
+        html += "<span class=\"mini-progress-text\" id=\"catCount" + cat.id + "\">0/10</span></div>";
+        html += "<span class=\"chevron collapsed\" id=\"chevron" + cat.id + "\">\u25BC</span>";
+        html += "</div>";
+        html += "<div class=\"category-body collapsed\" id=\"catBody" + cat.id + "\">";
+
+        for (var i = cat.range[0]; i <= cat.range[1]; i++) {
+            var depth = QD[i - 1];
+            var isDone = getD("q" + i) ? " is-done" : "";
+            html += "<div class=\"question-item" + isDone + "\" id=\"qItem" + i + "\">";
+            html += "<div class=\"question-main\">";
+            html += "<label class=\"question-check\"><input type=\"checkbox\" id=\"qCheck" + i + "\"" + (getD("q" + i) ? " checked" : "") + " onchange=\"onQuestionChange(" + i + ")\"><span class=\"checkmark\"></span></label>";
+            html += "<span class=\"question-depth\"><span class=\"depth-dot depth-" + depth + "\" title=\"" + DEPTH_LABELS[depth] + "\"></span></span>";
+            html += "<span class=\"question-text\"><strong>" + i + ".</strong> " + QT[i - 1] + "</span>";
+            html += "<div class=\"question-actions\">";
+            html += "<button class=\"btn-mini" + (getD("q" + i + "_fav") ? " is-fav" : "") + "\" id=\"favBtn" + i + "\" onclick=\"toggleFavorite(" + i + ")\" title=\"Favori\">" + (getD("q" + i + "_fav") ? "\u2605" : "\u2606") + "</button>";
+            html += "<button class=\"btn-mini\" onclick=\"shareQuestion(" + i + ")\" title=\"Partager\">\uD83D\uDCE4</button>";
+            html += "</div></div>";
+
+            var noteVal = getD("q" + i + "_note") || "";
+            html += "<div class=\"question-note\" id=\"noteArea" + i + "\" style=\"display:block\">";
+            html += "<textarea id=\"noteText" + i + "\" data-save=\"q" + i + "_note\" placeholder=\"Vos r\u00e9flexions sur cette question...\">" + escapeHtml(noteVal) + "</textarea>";
+            html += "</div></div>";
+        }
+        html += "</div></div>";
+    });
+    container.innerHTML = html;
+
+    var globalNotes = document.getElementById("globalNotes");
+    if (getD("questions_notes")) { globalNotes.value = getD("questions_notes"); }
+}
+
+function escapeHtml(str) {
+    if (!str) return "";
+    return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+/* ================================================================
+   PROGRESS
+   ================================================================ */
+function countCompleted() {
+    var n = 0;
+    for (var i = 1; i <= 50; i++) { if (getD("q" + i)) n++; }
+    return n;
+}
+
+function countCatCompleted(catId) {
+    var cat = CATS[catId - 1];
+    var n = 0;
+    for (var i = cat.range[0]; i <= cat.range[1]; i++) { if (getD("q" + i)) n++; }
+    return n;
+}
+
+function updateProgress() {
+    var total = countCompleted();
+    var pct = Math.round(total / 50 * 100);
+    document.getElementById("progressText").textContent = total + "/50";
+    document.getElementById("mainProgressFill").style.width = pct + "%";
+
+    CATS.forEach(function(cat) {
+        var done = countCatCompleted(cat.id);
+        var cpct = Math.round(done / 10 * 100);
+        document.getElementById("catFill" + cat.id).style.width = cpct + "%";
+        document.getElementById("catCount" + cat.id).textContent = done + "/10";
+    });
+}
+
+/* ================================================================
+   QUESTION CHANGE
+   ================================================================ */
+function onQuestionChange(num) {
+    var cb = document.getElementById("qCheck" + num);
+    setD("q" + num, cb.checked);
+    var item = document.getElementById("qItem" + num);
+    if (cb.checked) { item.classList.add("is-done"); } else { item.classList.remove("is-done"); }
+    updateProgress();
+    applyFilter();
+    checkMilestones();
+    saveData();
+}
+
+/* ================================================================
+   MILESTONES & CELEBRATIONS
+   ================================================================ */
+function checkMilestones() {
+    var total = countCompleted();
+    [10, 25, 50].forEach(function(m) {
+        if (total >= m && !celebratedMilestones[m]) {
+            celebratedMilestones[m] = true;
+            showCelebration(MILESTONES[m]);
+            showConfetti();
+        }
+    });
+}
+
+function showCelebration(ms) {
+    document.getElementById("celebEmoji").textContent = ms.emoji;
+    document.getElementById("celebMessage").textContent = ms.msg;
+    document.getElementById("celebSub").textContent = ms.sub;
+    document.getElementById("celebOverlay").classList.add("active");
+    setTimeout(function() { document.getElementById("celebOverlay").classList.remove("active"); }, 4000);
+}
+
+function showConfetti() {
+    var colors = ["#D4AF37", "#E21D1B", "#EC407A", "#7E57C2", "#26A69A", "#FF7043", "#fff"];
+    for (var i = 0; i < 60; i++) {
+        var piece = document.createElement("div");
+        piece.className = "confetti-piece";
+        piece.style.left = (Math.random() * 100) + "vw";
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDelay = (Math.random() * 2) + "s";
+        piece.style.animationDuration = (2.5 + Math.random() * 2) + "s";
+        var size = 6 + Math.random() * 10;
+        piece.style.width = size + "px";
+        piece.style.height = size + "px";
+        piece.style.borderRadius = Math.random() > 0.5 ? "50%" : (Math.random() > 0.5 ? "2px" : "0");
+        document.body.appendChild(piece);
+        (function(p) { setTimeout(function() { if (p.parentNode) p.parentNode.removeChild(p); }, 5000); })(piece);
+    }
+}
+
+/* ================================================================
+   FAVORITES
+   ================================================================ */
+function toggleFavorite(num) {
+    var isFav = !getD("q" + num + "_fav");
+    setD("q" + num + "_fav", isFav);
+    var btn = document.getElementById("favBtn" + num);
+    btn.textContent = isFav ? "\u2605" : "\u2606";
+    if (isFav) { btn.classList.add("is-fav"); } else { btn.classList.remove("is-fav"); }
+    applyFilter();
+    saveData();
+}
+
+/* ================================================================
+   NOTES
+   ================================================================ */
+function toggleNote(num) {
+    var area = document.getElementById("noteArea" + num);
+    if (area.style.display === "none" || !area.style.display) {
+        area.style.display = "block";
+        area.querySelector("textarea").focus();
+    } else {
+        area.style.display = "none";
+    }
+}
+
+/* ================================================================
+   ACCORDION
+   ================================================================ */
+function toggleCategory(catId) {
+    var body = document.getElementById("catBody" + catId);
+    var chevron = document.getElementById("chevron" + catId);
+    body.classList.toggle("collapsed");
+    chevron.classList.toggle("collapsed");
+}
+
+/* ================================================================
+   FILTERS
+   ================================================================ */
+function setFilter(f) {
+    currentFilter = f;
+    document.querySelectorAll(".filter-btn").forEach(function(b) { b.classList.remove("active"); });
+    document.getElementById("filter" + (f === "all" ? "All" : f === "remaining" ? "Remaining" : "Fav")).classList.add("active");
+    applyFilter();
+}
+
+function applyFilter() {
+    for (var i = 1; i <= 50; i++) {
+        var item = document.getElementById("qItem" + i);
+        if (!item) continue;
+        var show = true;
+        if (currentFilter === "remaining" && getD("q" + i)) show = false;
+        if (currentFilter === "favorites" && !getD("q" + i + "_fav")) show = false;
+        item.style.display = show ? "" : "none";
+    }
+    CATS.forEach(function(cat) {
+        var hasVisible = false;
+        for (var j = cat.range[0]; j <= cat.range[1]; j++) {
+            var el = document.getElementById("qItem" + j);
+            if (el && el.style.display !== "none") { hasVisible = true; break; }
+        }
+        var catBox = document.getElementById("cat" + cat.id);
+        catBox.style.display = hasVisible ? "" : "none";
+    });
+}
+
+/* ================================================================
+   RANDOM QUESTION
+   ================================================================ */
+function randomQuestion() {
+    var catFilter = parseInt(document.getElementById("randomCatFilter").value);
+    var onlyRemaining = document.getElementById("randomOnlyRemaining").checked;
+    var pool = [];
+    for (var i = 0; i < 50; i++) {
+        if (catFilter > 0 && Math.ceil((i + 1) / 10) !== catFilter) continue;
+        if (onlyRemaining && getD("q" + (i + 1))) continue;
+        pool.push(i);
+    }
+    if (pool.length === 0) {
+        var display = document.getElementById("randomDisplay");
+        display.style.display = "block";
+        display.innerHTML = "<em>Toutes les questions de cette s\u00e9lection ont \u00e9t\u00e9 compl\u00e9t\u00e9es ! \uD83C\uDF89</em>";
+        return;
+    }
+    var idx = pool[Math.floor(Math.random() * pool.length)];
+    currentRandomIdx = idx;
+    var num = idx + 1;
+    var cat = CATS[Math.ceil(num / 10) - 1];
+    var display = document.getElementById("randomDisplay");
+    display.style.display = "block";
+    display.innerHTML = "<div style=\"font-size:0.8rem;color:" + cat.c1 + ";margin-bottom:8px;font-family:Open Sans,sans-serif;\">" + cat.icon + " " + cat.name + "</div>" +
+        "<div><strong>" + num + ".</strong> " + QT[idx] + "</div>" +
+        "<div class=\"random-actions\"><button class=\"btn-mini-action\" onclick=\"shareQuestion(" + num + ")\">\uD83D\uDCE4 Partager</button></div>";
+}
+
+/* ================================================================
+   SHARE
+   ================================================================ */
+function shareQuestion(num) {
+    var text = num + ". " + QT[num - 1] + "\n\n\u2014 50 Questions pour explorer la sexualit\u00e9 | Lidy Williams Coaching";
+    if (navigator.share) {
+        navigator.share({ text: text }).catch(function() {});
+    } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(function() {
+            var toast = document.getElementById("copyToast");
+            toast.classList.add("show");
+            setTimeout(function() { toast.classList.remove("show"); }, 2000);
+        });
+    }
+}
+
+/* ================================================================
+   CARD MODE
+   ================================================================ */
+function buildCardList() {
+    var catFilter = parseInt(document.getElementById("cardCatFilter").value);
+    cardList = [];
+    for (var i = 1; i <= 50; i++) {
+        if (catFilter > 0 && Math.ceil(i / 10) !== catFilter) continue;
+        cardList.push(i);
+    }
+}
+
+function openCardMode() {
+    cardModeActive = true;
+    buildCardList();
+    cardIndex = 0;
+    renderCard();
+    document.getElementById("cardOverlay").classList.add("active");
+    document.body.style.overflow = "hidden";
+}
+
+function closeCardMode() {
+    cardModeActive = false;
+    document.getElementById("cardOverlay").classList.remove("active");
+    document.body.style.overflow = "";
+}
+
+function updateCardList() {
+    buildCardList();
+    cardIndex = 0;
+    renderCard();
+}
+
+function renderCard() {
+    if (cardList.length === 0) {
+        document.getElementById("cardQuestion").textContent = "Aucune question dans cette s\u00e9lection.";
+        document.getElementById("cardCatBar").style.background = "#333";
+        document.getElementById("cardCatBar").textContent = "";
+        document.getElementById("cardDepthLabel").innerHTML = "";
+        document.getElementById("cardNum").textContent = "";
+        document.getElementById("cardActions").innerHTML = "";
+        document.getElementById("cardCounter").textContent = "0 / 0";
+        return;
+    }
+    var num = cardList[cardIndex];
+    var cat = CATS[Math.ceil(num / 10) - 1];
+    var depth = QD[num - 1];
+    var isDone = getD("q" + num);
+    var isFav = getD("q" + num + "_fav");
+
+    document.getElementById("cardCatBar").style.background = "linear-gradient(135deg," + cat.c1 + "," + cat.c2 + ")";
+    document.getElementById("cardCatBar").innerHTML = cat.icon + " " + cat.name;
+    document.getElementById("cardDepthLabel").innerHTML = "<span class=\"depth-dot depth-" + depth + "\"></span> " + DEPTH_LABELS[depth];
+    document.getElementById("cardQuestion").textContent = QT[num - 1];
+    document.getElementById("cardNum").textContent = "Question " + num + " / 50";
+    document.getElementById("cardCounter").textContent = (cardIndex + 1) + " / " + cardList.length;
+
+    document.getElementById("cardActions").innerHTML =
+        "<button class=\"" + (isDone ? "active-action" : "") + "\" onclick=\"toggleCardCheck()\">" + (isDone ? "\u2611 Compl\u00e9t\u00e9e" : "\u2610 Compl\u00e9ter") + "</button>" +
+        "<button class=\"" + (isFav ? "active-action" : "") + "\" onclick=\"toggleCardFav()\">" + (isFav ? "\u2605 Favori" : "\u2606 Favori") + "</button>" +
+        "<button onclick=\"shareQuestion(" + num + ")\">\uD83D\uDCE4</button>";
+}
+
+function prevCard() {
+    if (cardList.length === 0) return;
+    cardIndex = (cardIndex - 1 + cardList.length) % cardList.length;
+    animateCard(-1);
+}
+
+function nextCard() {
+    if (cardList.length === 0) return;
+    cardIndex = (cardIndex + 1) % cardList.length;
+    animateCard(1);
+}
+
+function animateCard(dir) {
+    var card = document.getElementById("theCard");
+    card.style.transform = "translateX(" + (dir * 40) + "px)";
+    card.style.opacity = "0.3";
+    setTimeout(function() {
+        renderCard();
+        card.style.transform = "translateX(" + (-dir * 40) + "px)";
+        setTimeout(function() {
+            card.style.transform = "translateX(0)";
+            card.style.opacity = "1";
+        }, 50);
+    }, 150);
+}
+
+function randomCard() {
+    if (cardList.length === 0) return;
+    cardIndex = Math.floor(Math.random() * cardList.length);
+    animateCard(1);
+}
+
+function toggleCardCheck() {
+    if (cardList.length === 0) return;
+    var num = cardList[cardIndex];
+    var newVal = !getD("q" + num);
+    setD("q" + num, newVal);
+    var cb = document.getElementById("qCheck" + num);
+    if (cb) cb.checked = newVal;
+    var item = document.getElementById("qItem" + num);
+    if (item) { if (newVal) item.classList.add("is-done"); else item.classList.remove("is-done"); }
+    updateProgress();
+    checkMilestones();
+    renderCard();
+    saveData();
+}
+
+function toggleCardFav() {
+    if (cardList.length === 0) return;
+    var num = cardList[cardIndex];
+    toggleFavorite(num);
+    renderCard();
+}
+
+/* ================================================================
+   DARK MODE
+   ================================================================ */
+function toggleDarkMode() {
+    var isDark = document.body.classList.toggle("dark-mode");
+    setD("dark_mode", isDark);
+    document.getElementById("btnDarkMode").innerHTML = isDark ? "\u2600\uFE0F Lumi\u00e8re" : "\uD83C\uDF19 Ambiance";
+    saveData();
+}
+
+function applyDarkMode() {
+    if (getD("dark_mode")) {
+        document.body.classList.add("dark-mode");
+        document.getElementById("btnDarkMode").innerHTML = "\u2600\uFE0F Lumi\u00e8re";
+    }
+}
+
+/* ================================================================
+   STREAK
+   ================================================================ */
+function updateStreak() {
+    var today = new Date().toISOString().split("T")[0];
+    var lastDate = getD("streak_date") || "";
+    var streak = parseInt(getD("streak_count")) || 0;
+
+    if (lastDate === today) {
+        // already counted today
+    } else {
+        var yesterday = new Date();
+        yesterday.setDate(yesterday.getDate() - 1);
+        var yesterdayStr = yesterday.toISOString().split("T")[0];
+        if (lastDate === yesterdayStr) {
+            streak++;
+        } else {
+            streak = 1;
+        }
+        setD("streak_date", today);
+        setD("streak_count", streak);
+        saveData();
+    }
+
+    document.getElementById("streakNum").textContent = streak;
+    document.getElementById("streakLabel").textContent = streak > 1 ? "jours cons\u00e9cutifs" : "jour";
+}
+
+/* ================================================================
+   PDF EXPORT
+   ================================================================ */
+function exportPDF() {
+    if (typeof jspdf === "undefined") {
+        alert("La librairie PDF n\u2019a pas pu \u00eatre charg\u00e9e. V\u00e9rifiez votre connexion internet.");
+        return;
+    }
+    var doc = new jspdf.jsPDF();
+    var y = 22;
+    var margin = 20;
+    var pageW = 170;
+    var pageH = 280;
+
+    function checkPage(need) {
+        if (y + need > pageH) { doc.addPage(); y = 22; }
+    }
+
+    // Title
+    doc.setFontSize(18);
+    doc.setTextColor(226, 29, 27);
+    doc.text("50 Questions pour Explorer la Sexualit\u00e9", 105, y, { align: "center" });
+    y += 8;
+    doc.setFontSize(11);
+    doc.setTextColor(120);
+    doc.text("Lidy Williams Coaching", 105, y, { align: "center" });
+    y += 6;
+    doc.text("G\u00e9n\u00e9r\u00e9 le " + new Date().toLocaleDateString("fr-FR"), 105, y, { align: "center" });
+    y += 12;
+
+    // Progress
+    var total = countCompleted();
+    doc.setFontSize(13);
+    doc.setTextColor(212, 175, 55);
+    doc.text("Progression : " + total + " / 50 (" + Math.round(total / 50 * 100) + "%)", margin, y);
+    y += 12;
+
+    // Categories
+    CATS.forEach(function(cat) {
+        checkPage(20);
+        doc.setFontSize(13);
+        doc.setTextColor(hexToRgb(cat.c1).r, hexToRgb(cat.c1).g, hexToRgb(cat.c1).b);
+        doc.text(cat.icon + " " + cat.name, margin, y);
+        y += 8;
+
+        for (var i = cat.range[0]; i <= cat.range[1]; i++) {
+            checkPage(12);
+            var checked = getD("q" + i);
+            var fav = getD("q" + i + "_fav");
+            var prefix = (checked ? "[X]" : "[ ]") + (fav ? " *" : "") + " ";
+            doc.setFontSize(9.5);
+            doc.setTextColor(checked ? 120 : 50);
+            var lines = doc.splitTextToSize(prefix + i + ". " + QT[i - 1], pageW);
+            doc.text(lines, margin, y);
+            y += lines.length * 4.5;
+
+            var note = getD("q" + i + "_note");
+            if (note) {
+                checkPage(10);
+                doc.setTextColor(100);
+                doc.setFontSize(8.5);
+                var nLines = doc.splitTextToSize("    \u2192 " + note, pageW - 10);
+                doc.text(nLines, margin + 5, y);
+                y += nLines.length * 4;
+            }
+            y += 2;
+        }
+        y += 6;
+    });
+
+    // Global notes
+    var gNotes = getD("questions_notes");
+    if (gNotes) {
+        checkPage(25);
+        doc.setFontSize(13);
+        doc.setTextColor(212, 175, 55);
+        doc.text("Notes g\u00e9n\u00e9rales", margin, y);
+        y += 8;
+        doc.setFontSize(9.5);
+        doc.setTextColor(50);
+        var gl = doc.splitTextToSize(gNotes, pageW);
+        gl.forEach(function(line) {
+            checkPage(6);
+            doc.text(line, margin, y);
+            y += 4.5;
+        });
+    }
+
+    // Footer on all pages
+    var totalPages = doc.internal.getNumberOfPages();
+    for (var p = 1; p <= totalPages; p++) {
+        doc.setPage(p);
+        doc.setFontSize(7.5);
+        doc.setTextColor(160);
+        doc.text("\u00a9 2025 Lidy Williams Coaching \u2014 www.lidywilliams-coaching.com", 105, 292, { align: "center" });
+    }
+
+    doc.save("50-questions-sexualite.pdf");
+}
+
+function hexToRgb(hex) {
+    var r = parseInt(hex.slice(1, 3), 16);
+    var g = parseInt(hex.slice(3, 5), 16);
+    var b = parseInt(hex.slice(5, 7), 16);
+    return { r: r, g: g, b: b };
+}
+
+/* ================================================================
+   RESET
+   ================================================================ */
+function showResetModal() {
+    document.getElementById("resetModal").classList.add("active");
+}
+
+function closeResetModal() {
+    document.getElementById("resetModal").classList.remove("active");
+}
+
+function confirmReset() {
+    data = {};
+    celebratedMilestones = {};
+    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem("lidy_50questions_v1");
+    closeResetModal();
+    renderAll();
+    updateProgress();
+    applyFilter();
+    updateStreak();
+    var s = document.getElementById("saveStatus");
+    s.textContent = "\u2713 R\u00e9initialis\u00e9 !";
+    s.classList.add("show");
+    setTimeout(function() { s.classList.remove("show"); s.textContent = "\u2713 Sauvegard\u00e9 !"; }, 2000);
+}
+
+/* ================================================================
+   SAVE ALL (manual button + auto)
+   ================================================================ */
+function saveAllData() {
+    document.querySelectorAll("[data-save]").forEach(function(el) {
+        var key = el.getAttribute("data-save");
+        if (el.type === "checkbox") { setD(key, el.checked); }
+        else { setD(key, el.value); }
+    });
+    saveData();
+}
+
+/* ================================================================
+   EVENT LISTENERS
+   ================================================================ */
+var saveTimeout;
+document.addEventListener("input", function(e) {
+    if (e.target.hasAttribute("data-save")) {
+        clearTimeout(saveTimeout);
+        saveTimeout = setTimeout(function() { saveAllData(); }, 800);
+    }
+});
+
+document.addEventListener("keydown", function(e) {
+    if (!cardModeActive) return;
+    if (e.key === "ArrowLeft") prevCard();
+    if (e.key === "ArrowRight") nextCard();
+    if (e.key === "Escape") closeCardMode();
+});
+
+// Touch swipe for card mode
+(function() {
+    var startX = 0;
+    var overlay = document.getElementById("cardOverlay");
+    overlay.addEventListener("touchstart", function(e) {
+        startX = e.touches[0].clientX;
+    }, { passive: true });
+    overlay.addEventListener("touchend", function(e) {
+        var diff = e.changedTouches[0].clientX - startX;
+        if (Math.abs(diff) > 50) {
+            if (diff > 0) prevCard(); else nextCard();
+        }
+    }, { passive: true });
+})();
+
+// Close celebration on click
+document.getElementById("celebOverlay").addEventListener("click", function() {
+    this.classList.remove("active");
+});
+
+/* ================================================================
+   INIT
+   ================================================================ */
+document.addEventListener("DOMContentLoaded", function() {
+    loadData();
+    applyDarkMode();
+    renderAll();
+    updateProgress();
+    applyFilter();
+    updateStreak();
+});
+</script>
+
+</body>
+</html>
